@@ -36,20 +36,24 @@ video{display:block;width:100%;max-height:80vh;aspect-ratio:16/9;background:#000
 .pf div{overflow:hidden}.pf div img,#wi img{width:100%;height:100%;object-fit:cover}.pfw{display:flex;flex-direction:column;align-items:center}.ed{background:none;color:var(--mut);font-size:13px;margin-top:6px;padding:4px 8px}.ed:hover{color:#fff}
 .ck label{display:flex;gap:12px;align-items:center;padding:12px;background:#222;border-radius:6px;margin-bottom:8px;cursor:pointer;font-size:17px;text-align:left}.ck input{width:20px;height:20px;accent-color:var(--red)}.b.r:disabled{opacity:.4;cursor:not-allowed}
 .herobg{filter:blur(28px) brightness(.55);transform:scale(1.2)}.hposter{position:absolute;right:8%;bottom:14vh;height:62%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 10px 40px #000a;z-index:1}
+button:focus-visible,a:focus-visible,input:focus-visible,.tile:focus-visible{outline:3px solid #fff;outline-offset:2px}.tile:focus-visible{transform:scale(1.07);z-index:4}.pf:focus-visible div{border-color:#fff}.pf:focus-visible{outline:0}
+.tv{font-size:20px}.tv .tile{width:clamp(180px,15vw,260px)}.tv .cap{font-size:16px}.tv .b{font-size:20px;padding:14px 28px}.tv .row h2,.tv .pad h2{font-size:26px}.tv .chip{font-size:16px;padding:10px 18px}.tv header nav{font-size:17px}.tv .herotxt{max-width:720px}.tv .fv{display:none}
+.live .pst img{object-fit:contain;background:#222}
 .emo{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.emo button{background:#2a2a2a;font-size:28px;padding:8px;border-radius:6px}
 @media(max-width:700px){header nav{display:none}#q{width:120px}#who span{display:none}.hero{height:70vh}.hposter{display:none}.tile{width:112px}.ar{display:none}.bd{height:200px}}
 </style></head><body>
 <section id="gate" class="gate"><div class="box"><div class="logo">CARETINHAS+</div><h1>Nosso cinema particular</h1><p>Digite a senha para entrar.</p>
 <form id="lf"><input id="pw" class="field" type="password" placeholder="Senha" autocomplete="current-password" required><div id="le" class="err"></div><button class="b r" id="lb">Entrar</button></form></div></section>
-<section id="profiles" class="gate hidden"><div class="pbox"><h1>Quem está assistindo?</h1><div id="plist" class="plist"></div><button class="link" onclick="logout()">SAIR</button><p style="color:#555;font-size:12px;margin-top:18px">versão 4</p></div></section>
+<section id="profiles" class="gate hidden"><div class="pbox"><h1>Quem está assistindo?</h1><div id="plist" class="plist"></div><button class="link" onclick="logout()">SAIR</button><p style="color:#555;font-size:12px;margin-top:18px">versão 6</p></div></section>
 <section id="ready" class="gate hidden"><div class="box" style="width:min(460px,100%)"><div class="logo">CARETINHAS+</div><h1 id="rh"></h1><p>Marque tudo antes de começar a sessão.</p><div id="ck" class="ck"></div><button class="b r" id="go" disabled onclick="enter()">Começar a sessão 🍿</button></div></section>
 <div id="avm" class="ov hidden"><div class="dlg" style="width:min(420px,100%);padding:24px"><button class="x" onclick="$('avm').classList.add('hidden')">×</button><h2 style="margin-bottom:14px">Foto do perfil</h2><div id="emo" class="emo"></div><label class="b w" style="display:block;text-align:center;margin:14px 0 8px;cursor:pointer">📷 Escolher da galeria<input id="avf" type="file" accept="image/*" hidden></label><button class="b g" style="width:100%" onclick="setAv(null)">Voltar ao padrão</button></div></div>
 <div id="app" class="hidden">
-<header id="hd"><a class="logo" onclick="scrollTo(0,0)">CARETINHAS+</a><nav><a href="#rows">Início</a><a href="#lista">Minha lista</a><a href="#catalogo">Catálogo</a></nav>
+<header id="hd"><a class="logo" onclick="scrollTo(0,0)">CARETINHAS+</a><nav><a href="#rows" onclick="closeHub()">Início</a><a href="#lista" onclick="closeHub()">Minha lista</a><a href="#catalogo" onclick="closeHub()">Catálogo</a><a href="#" onclick="openHub('series');return false">Séries</a><a href="#" onclick="openHub('live');return false">TV ao vivo</a></nav>
 <div class="right"><input id="q" type="search" placeholder="Buscar títulos"><button id="who" onclick="showProfiles()"><i id="wi"></i><span id="wn"></span></button></div></header>
 <section class="hero"><div class="herobg" id="hbg"></div><div id="hvid"></div><img id="hposter" class="hposter hidden" alt=""><div class="herotxt"><h1 id="ht"></h1><p id="hp"></p><div class="btns"><button class="b w" id="hplay">▶ Assistir</button><button class="b g" id="hinfo">ⓘ Mais informações</button></div></div></section>
 <main><div id="rows"></div>
 <section id="catalogo" class="pad"><h2>Catálogo completo</h2><div id="st" class="note">Conectando ao catálogo…</div><div id="chips" class="chips"></div><div id="grid" class="grid"></div><div style="text-align:center;margin-top:18px"><button id="more" class="b hidden" onclick="shown+=60;renderGrid()">Mostrar mais</button></div></section>
+<section id="hub" class="pad hidden"><h2 id="hh"></h2><div id="hs" class="note"></div><div id="hc" class="chips"></div><div id="hg" class="grid"></div><div style="text-align:center;margin-top:18px"><button id="hm" class="b hidden" onclick="hShown+=60;hRender()">Mostrar mais</button></div></section>
 <section id="sres" class="pad hidden"><h2>Resultados</h2><div id="sgrid" class="grid"></div></section></main>
 <footer><b style="color:var(--red)">CARETINHAS+</b> · Nosso cinema particular ❤️</footer></div>
 <div id="dm" class="ov hidden"><div class="dlg"><button class="x" onclick="closeD()">×</button><div class="bd" id="dbd"></div><div class="dc"><h2 id="dt"></h2><div class="m" id="dm2"></div><p id="dd"></p><p id="dn" style="color:var(--mut);font-size:13px"></p>
@@ -89,12 +93,12 @@ const tok=()=>sessionStorage.getItem("caretinha_session"),AH=()=>({Authorization
 async function api(p){const r=await fetch(API_BASE+p,{headers:AH(),cache:"no-store"});
  if(r.status===401){sessionStorage.removeItem("caretinha_session");show("gate");throw new Error("Sessão expirada.")}
  if(!r.ok){let d="";try{const j=await r.json();d=j.detail||j.error||""}catch{}throw new Error(d||"Não foi possível carregar o catálogo.")}return r.json()}
-function show(w){for(const i of["gate","profiles","ready","app"])$(i).classList.toggle("hidden",i!==w)}
+function show(w){for(const i of["gate","profiles","ready","app"])$(i).classList.toggle("hidden",i!==w);setTimeout(()=>{const e=document.querySelector({gate:"#pw",profiles:"#plist .pf",ready:"#ck input",app:"#hplay"}[w]);e&&e.focus()},60)}
 function showProfiles(){show("profiles")}function logout(){sessionStorage.removeItem("caretinha_session");show("gate")}
 const av=p=>ls.get("caretinha_av_"+p.id,null);
 const avHTML=p=>{const a=av(p);return a&&a.img?`<img src="${a.img}" alt="">`:esc(a&&a.ico||p.ico)};
 function renderProfiles(){$("plist").innerHTML=PROFILES.map((p,i)=>`<div class="pfw"><button class="pf" onclick="pick(${i})"><div style="background:${p.color}">${avHTML(p)}</div><span>${esc(p.name)}</span></button><button class="ed" onclick="editAv(${i})">✎ Alterar foto</button></div>`).join("")}
-let eIdx=0;function editAv(i){eIdx=i;$("avm").classList.remove("hidden")}
+let eIdx=0;function editAv(i){eIdx=i;$("avm").classList.remove("hidden");document.querySelector("#emo button").focus()}
 function setAv(v){ls.set("caretinha_av_"+PROFILES[eIdx].id,v);renderProfiles();$("avm").classList.add("hidden")}
 $("emo").innerHTML=EMOJIS.map(e=>`<button onclick="setAv({ico:'${e}'})">${e}</button>`).join("");
 $("avf").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=200;const s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);setAv({img:c.toDataURL("image/jpeg",.85)})};im.src=r.result};r.readAsDataURL(f);e.target.value=""});
@@ -120,7 +124,7 @@ function match(m){const l=ls.get("caretinha_links",{})[m.id];if(l&&im(l))return 
 const sT=m=>({k:"s:"+m.id,title:m.title,img:(match(m)||{}).stream_icon||"",open:`openS('${m.id}')`});
 const iT=m=>({k:"i:"+m.stream_id,title:m.name,img:m.stream_icon,open:`openI('${m.stream_id}')`});
 const byKey=k=>k[0]=="s"?(sm(k.slice(2))&&sT(sm(k.slice(2)))):(im(k.slice(2))&&iT(im(k.slice(2))));
-function tile(t){const on=favs().includes(t.k);return `<div class="tile" onclick="${t.open}"><div class="pst"><b>${esc(t.title)}</b>${t.img?`<img loading="lazy" src="${esc(t.img)}" alt="" onerror="imgErr(this)">`:""}</div><button class="fv${on?" on":""}" data-k="${t.k}" onclick="event.stopPropagation();toggleFav('${t.k}')" title="Minha lista">${on?"✓":"+"}</button><div class="cap">${esc(t.title)}</div></div>`}
+function tile(t){const on=favs().includes(t.k);return `<div class="tile" tabindex="0" onclick="${t.open}"><div class="pst"><b>${esc(t.title)}</b>${t.img?`<img loading="lazy" src="${esc(t.img)}" alt="" onerror="imgErr(this)">`:""}</div>${t.nofav?"":`<button tabindex="-1" class="fv${on?" on":""}" data-k="${t.k}" onclick="event.stopPropagation();toggleFav('${t.k}')" title="Minha lista">${on?"✓":"+"}</button>`}<div class="cap">${esc(t.title)}</div></div>`}
 function imgErr(i){const n=+i.dataset.r||0;if(n<3){i.dataset.r=n+1;setTimeout(()=>{i.src=i.src.split("&_=")[0]+"&_="+Date.now()},1500*(n+1)*(n+1))}else i.remove()}
 const row=(id,t,its,empty)=>`<section class="row" id="${id}"><h2>${t}</h2>${its.length?`<div class="rw"><button class="ar l" onclick="sc(this,-1)">‹</button><div class="rail">${its.map(tile).join("")}</div><button class="ar r" onclick="sc(this,1)">›</button></div>`:`<div class="empty">${empty||""}</div>`}</section>`;
 function sc(b,d){b.parentNode.querySelector(".rail").scrollBy({left:d*innerWidth*.75,behavior:"smooth"})}
@@ -145,23 +149,47 @@ async function openI(id){const m=im(id);if(!m)return;detail({k:"i:"+id,title:m.n
  try{const d=await api("/api/movie-info?id="+encodeURIComponent(id)),i=d.info||{};if(cur&&cur.k=="i:"+id){$("dd").textContent=i.plot||"";$("dm2").textContent=[i.releaseDate,i.genre,i.rating?"Nota "+i.rating:""].filter(Boolean).join(" · ")}}catch{}}
 function detail(d){cur=d;$("dt").textContent=d.title;$("dm2").textContent=d.meta;$("dd").textContent=d.desc;$("dn").textContent=d.note;
  $("dbd").style.backgroundImage=d.img?`url("${d.img}")`:"none";
- const w=$("dw"),c=$("dc");c.classList.add("hidden");
+ const w=$("dw"),c=$("dc");c.classList.add("hidden");w.classList.remove("hidden");$("dl").classList.toggle("hidden",!!d.series);$("ds").classList.toggle("hidden",!!d.series);
  if(d.play){w.textContent="▶ Assistir";w.onclick=()=>playI(d.play)}
  else{w.textContent=d.tr?"▶ Ver trailer":"Filme não encontrado";w.onclick=()=>d.tr?window.open("https://www.youtube.com/watch?v="+d.tr,"_blank","noopener"):toast("Procure pelo nome no catálogo.");
   if(d.m){const cs=cands(d.m);c.classList.remove("hidden");c.innerHTML=cs.length?`<small>Não achei sozinho. Qual destes é o filme? (eu lembro da sua escolha)</small>`+cs.map(x=>`<button onclick="linkPlay('${d.m.id}','${x.stream_id}')">${esc(x.name)} <span style="color:#888">.${esc(x.container_extension||"mp4")}</span></button>`).join(""):`<small>${all.length?"Nada parecido no catálogo. Tente buscar pelo nome em inglês na busca.":"O catálogo ainda está carregando…"}</small>`}}
  const on=favs().includes(d.k);$("dl").textContent=on?"✓ Na minha lista":"＋ Minha lista";$("dl").onclick=()=>{toggleFav(d.k);$("dl").textContent=favs().includes(d.k)?"✓ Na minha lista":"＋ Minha lista"};
  $("ds").textContent=seen().includes(d.k)?"✓ Já assistimos":"Marcar como visto";$("ds").onclick=()=>{const s=seen(),on=s.includes(d.k);ls.set("caretinha_seen2_"+prof.id,on?s.filter(x=>x!==d.k):[...s,d.k]);renderRows();$("ds").textContent=on?"Marcar como visto":"✓ Já assistimos";toast(on?"Tirado de já assistimos":"Marcado como visto 🎬")};
- $("dm").classList.remove("hidden")}
+ $("dm").classList.remove("hidden");$("dw").focus()}
 function closeD(){$("dm").classList.add("hidden")}
 function linkPlay(id,sid){const l=ls.get("caretinha_links",{});l[id]=sid;ls.set("caretinha_links",l);renderRows();playI(im(sid))}
 /* ---- player ---- */
-async function playI(m){if(!m)return;const v=$("vid");$("ptt").textContent=m.name||m.title||"";$("pe").textContent="Preparando reprodução… (o primeiro acesso pode levar ~1 min)";closeD();closeP();$("pm").classList.remove("hidden");
- try{const r=await fetch(API_BASE+"/api/stream-ticket",{method:"POST",headers:{...AH(),"Content-Type":"application/json"},body:JSON.stringify({id:String(m.stream_id),extension:m.container_extension||"mp4"})});const d=await r.json();
+async function playI(m){if(m)playK("movie",m.stream_id,m.container_extension||"mp4",m.name||m.title||"")}
+async function playK(kind,id,ext,title){const v=$("vid");$("ptt").textContent=title;$("pe").textContent="Preparando reprodução… (o primeiro acesso pode levar ~1 min)";closeD();closeP();$("pm").classList.remove("hidden");$("vid").focus();
+ try{const r=await fetch(API_BASE+"/api/stream-ticket",{method:"POST",headers:{...AH(),"Content-Type":"application/json"},body:JSON.stringify({id:String(id),extension:ext,kind})});const d=await r.json();
   if(!r.ok)throw new Error(d.error||"Não foi possível iniciar o filme.");$("pe").textContent="";v.src=d.url;v.load();try{await v.play()}catch{$("pe").textContent="Toque em ▶ para começar."}}
  catch(e){$("pe").textContent=e.message}}
 function closeP(){const v=$("vid");v.pause();v.removeAttribute("src");v.load();$("pm").classList.add("hidden")}
 $("vid").addEventListener("error",()=>{const c=$("vid").error&&$("vid").error.code;if(c)$("pe").textContent="Não consegui reproduzir este arquivo (código "+c+"). Tente outra versão do filme."});
 $("vid").addEventListener("playing",()=>$("pe").textContent="");
+/* ---- séries e TV ao vivo ---- */
+const HUB={series:{t:"Séries",c:"/api/series-categories",l:"/api/series"},live:{t:"TV ao vivo",c:"/api/live-categories",l:"/api/live"}};
+let hMode="",hData={},hCat="",hShown=60,hList=[],SX={},SXN="";
+async function openHub(m){hMode=m;hCat="";hShown=60;for(const i of["rows","catalogo","sres"])$(i).classList.add("hidden");$("hub").classList.remove("hidden");$("q").value="";$("hh").textContent=HUB[m].t;scrollTo(0,0);
+ if(!hData[m]){$("hs").textContent="Carregando… (o primeiro acesso pode levar ~1 min)";$("hc").innerHTML=$("hg").innerHTML="";
+  try{const[c,l]=await Promise.all([api(HUB[m].c),api(HUB[m].l)]);hData[m]={c:Array.isArray(c)?c:[],l:Array.isArray(l)?l:[]}}catch(e){$("hs").textContent="Não foi possível carregar: "+(e.message||"erro");return}}
+ if(hMode!=m)return;$("hs").textContent=hData[m].l.length+(m=="live"?" canais.":" séries.");hRender()}
+function closeHub(){hMode="";$("hub").classList.add("hidden");$("rows").classList.remove("hidden");$("catalogo").classList.remove("hidden")}
+function hCatSet(c){hCat=String(c);hShown=60;hRender()}
+function hRender(){const d=hData[hMode];if(!d)return;
+ $("hc").innerHTML=`<button class="chip${hCat?"":" on"}" onclick="hCatSet('')">Todos</button>`+d.c.map(c=>`<button class="chip${hCat==c.category_id?" on":""}" onclick="hCatSet('${esc(c.category_id)}')">${esc(c.category_name)}</button>`).join("");
+ const l=hCat?d.l.filter(x=>String(x.category_id)===hCat):d.l;hList=l.slice(0,hShown);
+ $("hg").className="grid"+(hMode=="live"?" live":"");
+ $("hg").innerHTML=hList.map((x,i)=>tile(hMode=="live"?{k:"l:"+x.stream_id,title:x.name,img:x.stream_icon,open:`hOpen(${i})`,nofav:1}:{k:"x:"+x.series_id,title:x.name,img:x.cover,open:`hOpen(${i})`,nofav:1})).join("")||'<div class="empty">Nada aqui.</div>';
+ $("hm").classList.toggle("hidden",l.length<=hShown)}
+function hOpen(i){const x=hList[i];if(!x)return;hMode=="live"?playK("live",x.stream_id,"ts",x.name):openSeries(x.series_id)}
+async function openSeries(id){const x=hList.find(s=>String(s.series_id)==String(id));
+ detail({k:"x:"+id,title:x?x.name:"Série",meta:"",desc:"Carregando episódios…",note:"",img:x?x.cover:"",play:null,series:1});$("dw").classList.add("hidden");$("dc").classList.remove("hidden");$("dc").innerHTML="";
+ try{const d=await api("/api/series-info?id="+encodeURIComponent(id)),i=d.info||{};if(!cur||cur.k!="x:"+id)return;SX=d.seasons||{};SXN=i.name||(x&&x.name)||"";
+  $("dd").textContent=i.plot||"";$("dm2").textContent=[i.releaseDate,i.genre,i.rating?"Nota "+i.rating:""].filter(Boolean).join(" · ");
+  const ks=Object.keys(SX);ks.length?epList(ks[0]):$("dc").innerHTML="<small>Sem episódios disponíveis.</small>"}catch(e){$("dd").textContent=e.message||"Erro ao carregar."}}
+function epList(sn){$("dc").innerHTML="<small>Temporada</small> "+Object.keys(SX).map(s=>`<button style="display:inline-block;width:auto;margin:2px"${s==sn?' class="on"':""} onclick="epList('${esc(s)}')">${esc(s)}</button>`).join("")+"<br>"+SX[sn].map((e,i)=>`<button onclick="playEp('${esc(sn)}',${i})">▶ ${esc(e.t)}</button>`).join("")}
+function playEp(sn,i){const e=SX[sn][i];if(e)playK("series",e.id,e.ext,SXN+" · T"+sn+" · "+e.t)}
 /* ---- catálogo ---- */
 async function loadIPTV(){$("st").textContent="Conectando ao catálogo…";
  try{const[c,m]=await Promise.all([api("/api/categories"),api("/api/movies")]);cats=Array.isArray(c)?c:[];all=Array.isArray(m)?m:[];cat="";shown=60;
@@ -170,11 +198,30 @@ async function loadIPTV(){$("st").textContent="Conectando ao catálogo…";
 function renderChips(){$("chips").innerHTML=`<button class="chip${cat?"":" on"}" onclick="setCat('')">Todos</button>`+cats.map(c=>`<button class="chip${cat==c.category_id?" on":""}" onclick="setCat('${esc(c.category_id)}')">${esc(c.category_name)}</button>`).join("")}
 function setCat(c){cat=String(c);shown=60;renderChips();renderGrid()}
 function renderGrid(){const l=cat?all.filter(m=>String(m.category_id)===cat):all;$("grid").innerHTML=l.slice(0,shown).map(m=>tile(iT(m))).join("")||'<div class="empty">Nada aqui.</div>';$("more").classList.toggle("hidden",l.length<=shown)}
-$("q").addEventListener("input",()=>{const q=norm($("q").value),on=!!q;$("rows").classList.toggle("hidden",on);$("catalogo").classList.toggle("hidden",on);$("sres").classList.toggle("hidden",!on);
+$("q").addEventListener("input",()=>{const q=norm($("q").value),on=!!q;if(on)closeHub();$("rows").classList.toggle("hidden",on);$("catalogo").classList.toggle("hidden",on);$("sres").classList.toggle("hidden",!on);
  if(on)$("sgrid").innerHTML=[...S.filter(m=>norm(m.title+" "+m.alias.join(" ")).includes(q)).map(sT),...all.filter(m=>norm(m.name).includes(q)).slice(0,120).map(iT)].map(tile).join("")||'<div class="empty">Nenhum resultado.</div>'});
 function toast(t){const e=$("toast");e.textContent=t;e.classList.remove("hidden");clearTimeout(window.tt);window.tt=setTimeout(()=>e.classList.add("hidden"),2800)}
 addEventListener("scroll",()=>$("hd").classList.toggle("s",scrollY>40));
 $("dm").addEventListener("click",e=>{if(e.target==$("dm"))closeD()});$("pm").addEventListener("click",e=>{if(e.target==$("pm"))closeP()});
 addEventListener("keydown",e=>{if(e.key=="Escape"){closeP();closeD()}});
+/* ---- modo TV: controle remoto (setas, OK, voltar) ---- */
+if(/CaretinhasTV/.test(navigator.userAgent)||/[?&]tv\b/.test(location.search))document.body.classList.add("tv");
+window.tvBack=()=>{const o=id=>!$(id).classList.contains("hidden");
+ if(o("pm")){closeP();return true}if(o("dm")){closeD();return true}if(o("avm")){$("avm").classList.add("hidden");return true}
+ if(hMode){closeHub();scrollTo(0,0);return true}if(o("app")){showProfiles();return true}if(o("ready")){show("profiles");return true}return false};
+const FOC='button:not(.fv):not(.ar),.tile,a[href],input,video';
+function nav(d){const op=[...document.querySelectorAll(".ov:not(.hidden)")].pop(),sc=op||document.querySelector("#gate:not(.hidden),#profiles:not(.hidden),#ready:not(.hidden),#app:not(.hidden)")||document;
+ const L=[...sc.querySelectorAll(FOC)].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
+ const c=L.includes(document.activeElement)?document.activeElement:null;
+ if(!c){const f=op?L[0]:(sc.id==="app"?$("hplay"):L[0]);f&&f.focus();return true}
+ const a=c.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let best=null,bs=1e9;
+ for(const e of L){if(e===c)continue;const r=e.getBoundingClientRect(),dx=r.left+r.width/2-ax,dy=r.top+r.height/2-ay;
+  const p=d=="l"?-dx:d=="r"?dx:d=="u"?-dy:dy;if(p<=2)continue;const q=(d=="l"||d=="r")?Math.abs(dy):Math.abs(dx),s=p+3*q;if(s<bs){bs=s;best=e}}
+ if(best){best.focus();best.scrollIntoView({block:best.classList.contains("tile")?"center":"nearest",inline:"center",behavior:"smooth"});return true}return false}
+addEventListener("keydown",e=>{const k=e.key,m={ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",ArrowDown:"d"}[k],v=$("vid"),pl=!$("pm").classList.contains("hidden"),f=document.activeElement||document.body;
+ if(k==="GoBack"||k==="BrowserBack"||(k==="Backspace"&&f.tagName!=="INPUT")){if(tvBack())e.preventDefault();return}
+ if(pl&&f===v){if(k==="ArrowLeft"){v.currentTime-=10;e.preventDefault();return}if(k==="ArrowRight"){v.currentTime+=10;e.preventDefault();return}if(k==="Enter"||k===" "){v.paused?v.play():v.pause();e.preventDefault();return}}
+ if((k==="Enter"||k===" ")&&(f.classList.contains("tile")||f.type==="checkbox")){f.click();e.preventDefault();return}
+ if(m&&!(f.tagName==="INPUT"&&f.type!=="checkbox"&&(m==="l"||m==="r"))){if(nav(m))e.preventDefault()}});
 boot();
 </script></body></html>
